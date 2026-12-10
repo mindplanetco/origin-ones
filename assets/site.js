@@ -1,7 +1,7 @@
 /* Origin Ones – interacciones de la web (sin dependencias) */
 (function () {
   // Para recibir pedidos y mensajes por correo, escriba aquí un correo real. Vacío = modo demostración.
-  var EMAIL = '';
+  var EMAIL = 'director@mindplanet.co';
   var D = window.OO_I18N, U = D.ui;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
