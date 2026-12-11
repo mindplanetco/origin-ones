@@ -1,7 +1,7 @@
 /* Origin Ones – interacciones de la web (sin dependencias) */
 (function () {
   // Para recibir pedidos y mensajes por correo, escriba aquí un correo real. Vacío = modo demostración.
-  var EMAIL = 'director@mindplanet.co';
+  var EMAIL = '';
   var D = window.OO_I18N, U = D.ui;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -49,7 +49,8 @@
   }
   accs.forEach(function (b, k) { b.addEventListener('click', function () { setAcc(k); }); });
   // Formulario
-  $('[data-act=send]').addEventListener('click', function () {
+  var sendBtn = $('[data-act=send]');
+  if (sendBtn) sendBtn.addEventListener('click', function () {
     var f = $$('input,textarea').map(function (x) { return x.value; });
     if (EMAIL) mail(U.formSubject, f.join('\n')); else demo(this);
   });
